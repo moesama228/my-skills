@@ -1,0 +1,4 @@
+interface:
+  display_name: "Goal Contract"
+  short_description: "Craft a goal objective as a completion contract"
+  default_prompt: "Use $goal-contract to help me write a goal for fixing all failing auth tests."

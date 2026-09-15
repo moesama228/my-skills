@@ -55,6 +55,7 @@ Playground 是孵化分类，不是永久的杂项分类。当其中至少 3 个
 
 ### Productivity
 
+- [`goal-contract`](skills/productivity/goal-contract/SKILL.md)：把模糊意图打磨成可自主执行的目标完成契约，明确终点、可检验证据、边界和停止规则。
 - [`markdown-document-export`](skills/productivity/markdown-document-export/SKILL.md)：将 Markdown 导出为精美的 PDF 或 Word 文档，并保留 Mermaid、本地图片和样式。
 - [`pdf-toc-links`](skills/productivity/pdf-toc-links/SKILL.md)：为文本型或扫描型 PDF 添加侧边栏书签和可点击的目录页链接。
 - [`pi-council`](skills/productivity/pi-council/SKILL.md)：经 pi CLI 将一个任务并行派发给多个不同大模型进行只读研讨（头脑风暴、方案评审、代码审核），并汇总各路观点为一份报告。
