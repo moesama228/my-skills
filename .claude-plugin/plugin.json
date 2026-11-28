@@ -1,0 +1,14 @@
+{
+  "name": "my-skills",
+  "description": "面向 AI coding agents 的个人技能合集",
+  "skills": [
+    "./skills/engineering/commit-plus",
+    "./skills/frontend/html-report-builder",
+    "./skills/playground/fun-fact",
+    "./skills/productivity/goal-contract",
+    "./skills/productivity/markdown-document-export",
+    "./skills/productivity/pdf-toc-links",
+    "./skills/productivity/pi-council",
+    "./skills/productivity/skill-creator-portable"
+  ]
+}
