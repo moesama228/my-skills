@@ -1,6 +1,8 @@
 # Target-Specific Frontmatter
 
-Read this reference when a user names one or more client targets, requests non-standard frontmatter, or an existing skill already contains a shared extension. The compatibility snapshot reflected by the bundled validator was last reviewed on 2026-08-24.
+Read this reference when a user names one or more client targets, requests non-standard frontmatter, or an existing skill already contains a shared extension.
+
+Target acceptance describes standalone `SKILL.md` loading. Product adapters and plugin-package ingestion are separate compatibility branches; plugin-only support does not confirm standalone support.
 
 ## Separate the three questions
 
@@ -18,7 +20,9 @@ Run the validator once for every intended target rather than inferring compatibi
 python scripts/validate_skill.py <skill-directory> --target claude --target kimi
 ```
 
-The supported target identifiers are `claude`, `codex`, `kimi`, `grok`, `cursor`, and `pi`.
+The supported target identifiers are `claude`, `codex`, `kimi`, `grok`, `cursor`, `pi`, and `antigravity`. The legacy IDs `grok` and `cursor` select Grok Build Terminal UI and Desktop Agents Window; `antigravity` selects Google Antigravity.
+
+The matrix is an offline fallback, not a guarantee for particular client versions. Prefer current client-native inspection or validation when available, and leave fields unconfirmed when current evidence is unavailable. When reporting cross-client support, count independent implementations rather than command aliases or product surfaces.
 
 `--target` adds target acceptance checks for `SKILL.md` frontmatter. Base validation also enforces the explicit-only frontmatter/OpenAI-policy pair, but it does not validate other adapter fields. Inspect those fields through their own reference and client tooling.
 

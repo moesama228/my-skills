@@ -254,6 +254,54 @@ class ValidatorTests(unittest.TestCase):
                     self.assertEqual(report.errors, [])
                     self.assertEqual(report.quality_warnings, [])
 
+    def test_grok_build_surface_labels_and_terminal_acceptance(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = write_skill(
+                Path(tmp),
+                "grok-license",
+                frontmatter="license: Apache-2.0",
+            )
+
+            terminal_report = validator.analyze_skill(skill_dir, targets=["grok"])
+            desktop_report = validator.analyze_skill(skill_dir, targets=["cursor"])
+
+            self.assertEqual(terminal_report.errors, [])
+            self.assertTrue(
+                any("Grok Build Desktop (Agents Window)" in error for error in desktop_report.errors)
+            )
+
+    def test_antigravity_standalone_snapshot_is_conservative(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            minimal_skill = write_skill(root, "antigravity-minimal")
+            full_skill = write_skill(
+                root,
+                "antigravity-full",
+                frontmatter=(
+                    "license: Apache-2.0\n"
+                    "compatibility: Requires local skill discovery.\n"
+                    "metadata:\n"
+                    '  author: "Example"\n'
+                    'allowed-tools: "Read"\n'
+                    "disable-model-invocation: true"
+                ),
+            )
+            write_explicit_only_policy(full_skill)
+
+            minimal_report = validator.analyze_skill(minimal_skill, targets=["antigravity"])
+            full_report = validator.analyze_skill(full_skill, targets=["antigravity"])
+
+            self.assertEqual(minimal_report.errors, [])
+            for field in (
+                "license",
+                "compatibility",
+                "metadata",
+                "allowed-tools",
+                "disable-model-invocation",
+            ):
+                with self.subTest(field=field):
+                    self.assertTrue(any(f"'{field}'" in error for error in full_report.errors))
+
     def test_disable_model_invocation_requires_a_yaml_boolean(self) -> None:
         cases = {
             "quoted-boolean": 'disable-model-invocation: "true"',

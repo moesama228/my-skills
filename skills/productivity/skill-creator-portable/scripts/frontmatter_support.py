@@ -1,4 +1,4 @@
-"""Validate frontmatter against Agent Skills and a 2026-08-24 target snapshot.
+"""Validate frontmatter against Agent Skills and bundled target-acceptance data.
 
 Target acceptance describes standalone skills. Product adapters and plugin-package
 ingestion have separate schemas and must be validated independently.
@@ -17,13 +17,15 @@ MAX_DESCRIPTION_LENGTH = 1024
 MAX_COMPATIBILITY_LENGTH = 500
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
+# Keep the legacy grok/cursor IDs stable while naming the current product surfaces.
 HOST_NAMES = {
     "claude": "Claude Code",
     "codex": "Codex",
     "kimi": "Kimi Code",
-    "grok": "Grok Build",
-    "cursor": "Cursor",
+    "grok": "Grok Build Terminal UI",
+    "cursor": "Grok Build Desktop (Agents Window)",
     "pi": "Pi Agent",
+    "antigravity": "Google Antigravity",
 }
 SUPPORTED_TARGETS = tuple(HOST_NAMES)
 
@@ -57,6 +59,7 @@ FIELD_RULES = {
             "grok": ACCEPTED,
             "cursor": UNCONFIRMED,
             "pi": ACCEPTED,
+            "antigravity": UNCONFIRMED,
         },
     ),
     "compatibility": FieldRule(
@@ -67,6 +70,7 @@ FIELD_RULES = {
             "grok": ACCEPTED,
             "cursor": UNCONFIRMED,
             "pi": ACCEPTED,
+            "antigravity": UNCONFIRMED,
         },
     ),
     "metadata": FieldRule(
@@ -74,9 +78,10 @@ FIELD_RULES = {
             "claude": ACCEPTED,
             "codex": ACCEPTED,
             "kimi": UNCONFIRMED,
-            "grok": ACCEPTED,
-            "cursor": ACCEPTED,
+            "grok": NATIVE,
+            "cursor": NATIVE,
             "pi": ACCEPTED,
+            "antigravity": UNCONFIRMED,
         },
     ),
     "allowed-tools": FieldRule(
@@ -84,9 +89,10 @@ FIELD_RULES = {
             "claude": NATIVE,
             "codex": ACCEPTED,
             "kimi": UNCONFIRMED,
-            "grok": NATIVE,
+            "grok": ACCEPTED,
             "cursor": UNCONFIRMED,
             "pi": ACCEPTED,
+            "antigravity": UNCONFIRMED,
         },
     ),
     "disable-model-invocation": FieldRule(
@@ -97,6 +103,7 @@ FIELD_RULES = {
             "grok": NATIVE,
             "cursor": NATIVE,
             "pi": NATIVE,
+            "antigravity": UNCONFIRMED,
         },
     ),
 }
