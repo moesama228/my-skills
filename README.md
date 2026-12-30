@@ -43,6 +43,7 @@ Playground 是孵化分类，不是永久的杂项分类。当其中至少 3 个
 
 ### Engineering
 
+- [`codex-orca-project-move`](skills/engineering/codex-orca-project-move/SKILL.md) — 由用户手动调用，在项目目录改名或移动前后核对工作区归属，找回并验证独立 Codex 或 Orca 中的原会话。
 - [`commit-plus`](skills/engineering/commit-plus/SKILL.md)：安全、原子化地检查、分组并提交 Git 变更，同时保留范围外的本地工作。
 
 ### Frontend

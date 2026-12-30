@@ -2,6 +2,7 @@
   "name": "my-skills",
   "description": "面向 AI coding agents 的个人技能合集",
   "skills": [
+    "./skills/engineering/codex-orca-project-move",
     "./skills/engineering/commit-plus",
     "./skills/frontend/html-report-builder",
     "./skills/playground/fun-fact",

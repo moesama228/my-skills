@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex 与 Orca 项目目录迁移"
+  short_description: "在项目改名或移动前后检查路径和存储，找回原生聊天并验证历史完整性"
+  default_prompt: "使用 $codex-orca-project-move 核对项目迁移前后的目录、原会话和注册信息，先做只读检查。"
+
+policy:
+  allow_implicit_invocation: false
